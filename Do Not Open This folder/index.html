@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Portofolio Mykonos</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #c5a059;
+            --bg: #050505;
+            --white: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+        }
+
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 999px;
+            background: rgba(197, 160, 89, .08);
+            filter: blur(140px);
+            pointer-events: none;
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            opacity: .03;
+            z-index: 9999;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        nav {
+            transition: .5s;
+        }
+
+        .nav-scrolled {
+            background: rgba(5, 5, 5, .75);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .hero-title span {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title span span {
+            display: block;
+            transform: translateY(100%);
+            animation: reveal 1.2s forwards;
+        }
+
+        .hero-title span:nth-child(1) span {
+            animation-delay: .2s;
+        }
+
+        .hero-title span:nth-child(2) span {
+            animation-delay: .5s;
+        }
+
+        @keyframes reveal {
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .luxury-btn {
+            border: 1px solid var(--gold);
+            padding: 14px 34px;
+            text-transform: uppercase;
+            letter-spacing: .25em;
+            font-size: 11px;
+            transition: .4s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .luxury-btn:hover {
+            background: var(--gold);
+            color: #050505;
+        }
+
+        .product-card {
+            overflow: hidden;
+            position: relative;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .05);
+            backdrop-filter: blur(20px);
+            transition: .6s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(197, 160, 89, .4);
+        }
+
+        .product-card img {
+            transition: 1s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .9), transparent);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(70px);
+            transition: 1s;
+        }
+
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slider-track {
+            transition: 1s;
+        }
+
+        .slide-card {
+            min-width: 380px;
+        }
+
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 18s linear infinite;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: scale(.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-modal {
+            animation: modalFade .4s ease;
+        }
+
+        @media(max-width:1024px) {
+            .slide-card {
+                min-width: 70vw;
+            }
+        }
+
+        @media(max-width:768px) {
+            .hero-title {
+                font-size: 60px !important;
+            }
+            .slide-card {
+                min-width: 85vw;
+            }
+        }
+
+        @media(max-width:500px) {
+            .slide-card {
+                min-width: 90vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="noise"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="h-24 flex items-center justify-between">
+                <h1 class="font-serif text-4xl tracking-[0.25em] font-bold">
+                    Mykonos
+                </h1>
+                <div class="hidden md:flex gap-12 uppercase text-xs tracking-[0.2em] text-gray-300">
+                    <a href="#" class="hover:text-[#c5a059] duration-300">Beranda</a>
+                    <a href="#signature" class="hover:text-[#c5a059] duration-300">Signature</a>
+                    <a href="#collection" class="hover:text-[#c5a059] duration-300">Collection</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO HEADER -->
+    <header class="relative h-screen overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0">
+            <img src="Picture/Mykonos sorento.jpg" class="w-full h-full object-cover scale-110" id="heroImage" alt="Mykonos Sorento">
+            <div class="absolute inset-0 bg-black/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent"></div>
+        </div>
+
+        <div class="glow top-[-200px] left-[-100px]"></div>
+        <div class="glow bottom-[-200px] right-[-100px]"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl">
+            <p class="uppercase tracking-[0.4em] text-xs text-[#c5a059] mb-8">
+                Luxury Fragrance Experience
+            </p>
+            <h1 class="hero-title font-serif text-[120px] leading-[0.9] font-bold mb-10">
+                <span><span>Seni Dari</span></span>
+                <span><span class="italic font-light text-[#c5a059]">Keharuman</span></span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-gray-300 text-lg leading-relaxed mb-12">
+                Koleksi parfum premium dengan pengalaman visual cinematic yang dibuat untuk pribadi elegan.
+            </p>
+            <div class="flex justify-center gap-6 flex-wrap">
+                <a href="#signature" class="luxury-btn">Eksplorasi</a>
+                <a href="#collection" class="luxury-btn">Collection</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MARQUEE SECTION -->
+    <section class="py-8 border-y border-white/5 bg-[#080808]">
+        <div class="marquee">
+            <div class="marquee-content uppercase tracking-[0.35em] text-xs text-gray-400">
+                Modern Fragrance | Fresh Fragrance | Populer Fragrance | Modern Fragrance | Fresh Fragrance | Populer Fragrance
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE SECTION -->
+    <section id="signature" class="relative py-36 overflow-hidden">
+        <div class="glow left-[10%] top-[20%]"></div>
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center relative z-10">
+            <div class="fade-up">
+                <p class="uppercase tracking-[0.3em] text-xs text-[#c5a059] mb-6">
+                    Best Fragrance Today
+                </p>
+                <h2 class="font-serif text-7xl leading-none mb-8">
+                    Mykonos Dreamscape
+                </h2>
+                <p class="text-gray-300 leading-relaxed text-lg mb-10 max-w-xl">
+                    Perpaduan mango segar, ginger hangat, amber sensual, dan oud smoky yang menghadirkan kesan luxury tropical modern.
+                </p>
+                <div class="flex gap-6 flex-wrap">
+                    <button class="luxury-btn" onclick="bukaModal('dreamscape')">Explore</button>
+                    <button class="luxury-btn">Buy Now</button>
+                </div>
+            </div>
+            <div class="relative fade-up">
+                <div class="absolute inset-0 bg-[#c5a059]/10 blur-[120px]"></div>
+                <img src="Picture/Mykonos dreamscape.jpg" class="relative z-10 rounded-[40px] w-full h-[750px] object-cover border border-white/10 shadow-2xl" alt="Mykonos Dreamscape">
+            </div>
+        </div>
+    </section>
+
+    <!-- FAVORITE SLIDER SECTION -->
+    <section class="py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-end justify-between mb-20">
+                <div>
+                    <p class="uppercase tracking-[0.3em] text-xs text-[#c5a059] mb-4">
+                        Produk terlaris minggu ini
+                    </p>
+                    <h2 class="font-serif text-6xl">
+                        Favorit Fragrance
+                    </h2>
+                </div>
+                <div class="flex gap-4">
+                    <button id="prevBtn" class="luxury-btn">←</button>
+                    <button id="nextBtn" class="luxury-btn">→</button>
+                </div>
+            </div>
+
+            <div class="overflow-hidden">
+                <div id="sliderTrack" class="slider-track flex gap-8">
+                    <!-- Card 1 -->
+                    <div class="slide-card product-card">
+                        <div class="relative h-[520px] overflow-hidden">
+                            <img src="Picture/Mykonos california blue.jpg" class="w-full h-full object-cover" alt="California Blue">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-serif text-4xl mb-4">Mykonos California Blue</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">
+                                Aroma citrus dan aquatic yang menyegarkan, cocok untuk menemani aktivitas sehari-hari dengan kesan bersih dan energik.
+                            </p>
+                            <button class="luxury-btn" onclick="bukaModal('californiaBlue')">Explore</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="slide-card product-card">
+                        <div class="relative h-[520px] overflow-hidden">
+                            <img src="Picture/Mykonos empire.jpg" class="w-full h-full object-cover" alt="Mykonos Empire">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-serif text-4xl mb-4">Mykonos x RRQ, Mykonos Empire</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">
+                                Parfum berkarakter kuat dengan nuansa woody dan amber yang menghadirkan kesan elegan serta berwibawa.
+                            </p>
+                            <button class="luxury-btn" onclick="bukaModal('empire')">Explore</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="slide-card product-card">
+                        <div class="relative h-[520px] overflow-hidden">
+                            <img src="Picture/Mykonos penthouse.jpg" class="w-full h-full object-cover" alt="Mykonos Penthouse">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-serif text-4xl mb-4">Mykonos Penthouse</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">
+                                Aroma modern dan eksklusif yang memancarkan gaya hidup premium dan penuh percaya diri.
+                            </p>
+                            <button class="luxury-btn" onclick="bukaModal('penthouse')">Explore</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="slide-card product-card">
+                        <div class="relative h-[520px] overflow-hidden">
+                            <img src="Picture/Mykonos monaco royale.jpg" class="w-full h-full object-cover" alt="Monaco Royale">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-serif text-4xl mb-4">Mykonos Monaco Royale</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">
+                                Perpaduan aroma segar dan elegan yang terinspirasi dari kemewahan Riviera Monaco.
+                            </p>
+                            <button class="luxury-btn" onclick="bukaModal('monacoRoyale')">Explore</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="slide-card product-card">
+                        <div class="relative h-[520px] overflow-hidden">
+                            <img src="Picture/Mykonos Inception.jpg" class="w-full h-full object-cover" alt="Inception">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-serif text-4xl mb-4">Mykonos Inception</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">
+                                Aroma unik dan misterius yang cocok bagi Anda yang ingin tampil berbeda.
+                            </p>
+                            <button class="luxury-btn" onclick="bukaModal('inception')">Explore</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="slide-card product-card">
+                        <div class="relative h-[520px] overflow-hidden">
+                            <img src="Picture/Mykonos dark secret.jpg" class="w-full h-full object-cover" alt="Dark Secret">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-serif text-4xl mb-4">Mykonos Dark Secret</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">
+                                Parfum sensual dengan sentuhan amber, vanilla, dan musk yang memikat.
+                            </p>
+                            <button class="luxury-btn" onclick="bukaModal('darkSecret')">Explore</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="slide-card product-card">
+                        <div class="relative h-[520px] overflow-hidden">
+                            <img src="Picture/Mykonos california signature.jpg" class="w-full h-full object-cover" alt="California Signature">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-serif text-4xl mb-4">Mykonos California Signature</h3>
+                            <p class="text-gray-400 mb-8 text-sm leading-relaxed">
+                                Versi premium dengan kesegaran citrus yang dipadukan nuansa woody elegan.
+                            </p>
+                            <button class="luxury-btn" onclick="bukaModal('californiaSignature')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLECTION SECTION -->
+    <section id="collection" class="py-32 relative">
+        <div class="glow right-[10%] bottom-[10%]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-24 fade-up">
+                <p class="uppercase tracking-[0.3em] text-xs text-[#c5a059] mb-6">Best Fragrance Available</p>
+                <h2 class="font-serif text-6xl mb-6">Best Fragrance</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Col 1 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos luminos.jpg" class="w-full h-full object-cover" alt="Luminos">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos Luminos</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Aroma cerah dan menyenangkan yang memberikan energi positif sepanjang hari.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('luminos')">Explore</button>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos qonquer.jpg" class="w-full h-full object-cover" alt="Qonquer">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos Qonquer</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Karakter maskulin dan kuat yang mencerminkan jiwa pemimpin dan pemenang.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('qonquer')">Explore</button>
+                    </div>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos glitch.jpg" class="w-full h-full object-cover" alt="Glitch">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos Glitch</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Aroma modern dengan karakter unik yang mencerminkan kreativitas dan inovasi.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('glitch')">Explore</button>
+                    </div>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos otr.jpg" class="w-full h-full object-cover" alt="On The Rocks">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos On The Rocks</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Sensasi segar dan dingin yang memberikan kenyamanan sepanjang hari.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('onTheRocks')">Explore</button>
+                    </div>
+                </div>
+
+                <!-- Col 5 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos royal ispahan.jpg" class="w-full h-full object-cover" alt="Royal Ispahan">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos Royal Ispahan</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Kemewahan oriental dengan sentuhan rose, oud, dan amber yang berkelas.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('royalIspahan')">Explore</button>
+                    </div>
+                </div>
+
+                <!-- Col 6 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos utopia.jpg" class="w-full h-full object-cover" alt="Utopia">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos Utopia</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Aroma lembut dan menenangkan yang menghadirkan rasa nyaman dalam setiap momen.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('utopia')">Explore</button>
+                    </div>
+                </div>
+
+                <!-- Col 7 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos silent whisper.jpg" class="w-full h-full object-cover" alt="Silent Whisper">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos Silent Whisper</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Lembut, elegan, dan meninggalkan kesan yang sulit dilupakan.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('silentWhisper')">Explore</button>
+                    </div>
+                </div>
+
+                <!-- Col 8 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos satin blanc.jpg" class="w-full h-full object-cover" alt="Satin Blanc">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos Satin Blanc</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Perpaduan white floral dan musk yang menciptakan kesan bersih dan mewah.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('satinBlanc')">Explore</button>
+                    </div>
+                </div>
+
+                <!-- Col 9 -->
+                <div class="product-card fade-up">
+                    <div class="relative h-[500px] overflow-hidden">
+                        <img src="Picture/Mykonos aprodite.jpg" class="w-full h-full object-cover" alt="Aphrodite">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-3xl mb-3">Mykonos Aphrodite</h3>
+                        <p class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-6">
+                            Aroma feminin yang manis dan memikat dengan sentuhan floral dan vanilla.
+                        </p>
+                        <button class="luxury-btn" onclick="bukaModal('aphrodite')">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-20 text-center">
+        <h2 class="font-serif text-5xl tracking-[0.25em] text-[#c5a059] mb-6">Mykonos</h2>
+        <p class="text-gray-500 text-sm tracking-[0.2em] uppercase">Luxury Fragrance Experience</p>
+    </footer>
+
+    <!-- MODAL DETIL PRODUK -->
+    <div id="productModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[999] hidden items-center justify-center p-6">
+        <div class="bg-[#111] max-w-5xl w-full rounded-[30px] overflow-hidden relative border border-white/10 animate-modal">
+            <button id="closeModal" class="absolute top-6 right-6 text-white text-4xl z-10 hover:text-[#c5a059] duration-300">×</button>
+            <div class="grid lg:grid-cols-2">
+                <div class="h-[500px] lg:h-[700px] overflow-hidden">
+                    <img id="modalImage" src="" class="w-full h-full object-cover" alt="Modal Product">
+                </div>
+                <div class="p-10 lg:p-14 flex flex-col justify-center">
+                    <p class="uppercase tracking-[0.3em] text-xs text-[#c5a059] mb-4">
+                        Signature Collection
+                    </p>
+                    <h2 id="modalTitle" class="font-serif text-5xl lg:text-6xl mb-6"></h2>
+                    <p id="modalNotes" class="text-gray-500 uppercase text-xs tracking-[0.2em] mb-8"></p>
+                    <p id="modalDescription" class="text-gray-300 leading-relaxed mb-10"></p>
+                    <button class="luxury-btn w-full lg:w-auto">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT -->
+    <script>
+        // DATABASE DATA PRODUK UNTUK MODAL (Mencegah tombol HTML rusak/berantakan)
+        const dataProduk = {
+            dreamscape: {
+                title: "Mykonos Dreamscape",
+                image: "Picture/Mykonos dreamscape.jpg",
+                notes: "Mango • Ginger • Oud • Amber",
+                desc: "Dreamscape menghadirkan aroma tropical mewah dengan perpaduan mango segar, ginger hangat, dan oud smoky yang elegan."
+            },
+            californiaBlue: {
+                title: "California Blue",
+                image: "Picture/Mykonos california blue.jpg",
+                notes: "Lavender • Grapefruit • Pear • Salt • Marine notes • Water Blossoms • Rhubarb • Caramel • Woody notes • Moss",
+                desc: "Mykonos California Blue menghadirkan nuansa pantai California yang segar dan menenangkan. Perpaduan citrus yang cerah dengan sentuhan aquatic menciptakan aroma yang ringan, bersih, dan mudah disukai. Cocok digunakan untuk bekerja, kuliah, maupun aktivitas outdoor karena memberikan kesan fresh dan penuh energi sepanjang hari."
+            },
+            empire: {
+                title: "Empire",
+                image: "Picture/Mykonos empire.jpg",
+                notes: "Lime • Bergamot • Mandarin Orange • Tropical Fruits • Sicilian Orange • Ginger • Jasmine • Coconut Water • Patchouli • White Musk • Tonka Bean",
+                desc: "Mykonos Empire dirancang untuk Anda yang ingin tampil percaya diri dan berkelas. Kombinasi woody notes, amber hangat, dan sentuhan rempah menciptakan aroma yang mewah namun tetap nyaman digunakan sehari-hari. Pilihan ideal untuk acara formal, pertemuan penting, maupun penggunaan malam hari."
+            },
+            penthouse: {
+                title: "Penthouse",
+                image: "Picture/Mykonos penthouse.jpg",
+                notes: "Sparkling Blackcurrant • Aldehydes • Mandarin Zest • Rose Mist • Velvety White Florals • White Tea Vapor • White Soap Accord • Tonka Foam • Iso E Super • Amber • Clean Musks • Cashmeran",
+                desc: "Terinspirasi dari kemewahan hunian penthouse, parfum ini menawarkan perpaduan aroma fresh aromatic dan woody yang sophisticated. Karakternya elegan, bersih, dan berkelas sehingga cocok digunakan oleh mereka yang ingin tampil profesional sekaligus menarik perhatian."
+            },
+            monacoRoyale: {
+                title: "Mykonos Monaco Royale",
+                image: "Picture/Mykonos monaco royale.jpg",
+                notes: "Pear • Melon • Green Notes • Soft Wood • Cedarwood • Moss • Caramel • Musk",
+                desc: "Mykonos Monaco Royale menghadirkan pengalaman wewangian yang mewah melalui kombinasi citrus segar, floral lembut, dan musk yang menenangkan. Aromanya terasa eksklusif dan cocok digunakan dalam berbagai kesempatan, baik santai maupun formal."
+            },
+            inception: {
+                title: "Mykonos Inception",
+                image: "Picture/Mykonos Inception.jpg",
+                notes: "Bergamot • Ginger • Orange • Lemon • Black Tea • Cinnamon • Neroli • Biga Flower • Guaiac Wood • Musk • Cedarwood • Lorenox",
+                desc: "Mykonos Inception menawarkan karakter aroma yang kompleks dan menarik. Perpaduan fruity, spicy, dan woody notes menciptakan kesan misterius namun tetap modern. Cocok bagi pecinta parfum dengan karakter kuat yang tidak mudah dilupakan."
+            },
+            darkSecret: {
+                title: "Mykonos Dark Secret",
+                image: "Picture/Mykonos dark secret.jpg",
+                notes: "Black Cherry • Saffron • Bergamot • Praline • Cinnamon • Marigold • Nutmeg • Jasmine • Sandalwood • Tonka Bean • Amber • Musk",
+                desc: "Dark Secret menghadirkan aura misterius dan elegan melalui perpaduan aroma hangat yang kaya karakter. Cocok digunakan pada malam hari atau acara spesial karena mampu memberikan kesan yang mendalam dan berkesan bagi orang di sekitar."
+            },
+            californiaSignature: {
+                title: "Mykonos California Signature",
+                image: "Picture/Mykonos california signature.jpg",
+                notes: "Mandarin Orange • Lemon • Chee • Rosemary • Cardamom • Lavender • Geranium • Aquatic notes • Teak Wood • Tonka Bean • Vetiver",
+                desc: "California Signature menawarkan pengalaman aroma yang lebih eksklusif dengan keseimbangan sempurna antara kesegaran citrus dan kedalaman woody notes. Cocok bagi Anda yang menginginkan parfum fresh dengan sentuhan kemewahan yang tetap nyaman digunakan setiap hari."
+            },
+            luminos: {
+                title: "Luminos",
+                image: "Picture/Mykonos luminos.jpg",
+                notes: "Blue Java Banana • Green Apple • White Florals • Tuberose • Lily of the Valley • Rose • Orange Blossom • Gourmand Accord • Ice Cream • Cashmeran • Amberwood • Solar Notes • Amber",
+                desc: "Mykonos Luminos memadukan citrus segar, floral lembut, dan musk yang bersih untuk menciptakan aroma yang ringan namun memikat. Pilihan tepat bagi mereka yang ingin tampil ceria, aktif, dan penuh semangat."
+            },
+            qonquer: {
+                title: "Qonquer",
+                image: "Picture/Mykonos qonquer.jpg",
+                notes: "Bergamot • Ginger • Cardamom • Orris • Orange Blossom • Patchouli • Musk • Modern Amber • Vanilla",
+                desc: "Qonquer dirancang untuk pribadi yang ambisius dan penuh percaya diri. Perpaduan spicy, woody, dan amber menghasilkan aroma yang tegas, modern, dan berkelas. Cocok digunakan untuk menunjang penampilan profesional maupun aktivitas sehari-hari."
+            },
+            glitch: {
+                title: "Glitch",
+                image: "Picture/Mykonos glitch.jpg",
+                notes: "Sicilian Bergamot • Apple • Grapefruit • Charred Pineapple • Lavender • Artemisia • Lily of the Valley • Pink Pepper • Vanilla • Dried Jasmine • White Musk • Cedarwood • Moss • Amber • Patchouli",
+                desc: "Glitch menghadirkan kombinasi aroma yang tidak biasa dengan sentuhan fruity, fresh, dan musk yang harmonis. Karakternya dinamis dan cocok bagi generasi muda yang ingin tampil berbeda dan berani mengekspresikan diri."
+            },
+            onTheRocks: {
+                title: "On The Rocks",
+                image: "Picture/Mykonos otr.jpg",
+                notes: "Bergamot • Apple • Myrrh • Orange Flower • Guaiacwood • Praline • Vanilla • Ambroxan • Praline",
+                desc: "On The Rocks menawarkan aroma citrus dan aromatic yang menyegarkan, menghadirkan sensasi seperti menikmati minuman dingin di tengah cuaca panas. Cocok digunakan untuk aktivitas harian dan suasana santai."
+            },
+            royalIspahan: {
+                title: "Royal Ispahan",
+                image: "Picture/Mykonos royal ispahan.jpg",
+                notes: "Bergamot • Raspberry • Lychee • Cotton Flower • Violet • Rose Milk • Soft Wood • Vanilla • Guaiac Wood • Amber",
+                desc: "Royal Ispahan terinspirasi dari keindahan dan kemewahan Timur Tengah. Aroma mawar yang elegan berpadu dengan oud yang khas dan amber yang hangat, menciptakan karakter yang mewah, eksotis, dan berkesan."
+            },
+            utopia: {
+                title: "Utopia",
+                image: "Picture/Mykonos utopia.jpg",
+                notes: "Calabrian Bergamot • White Tea • Fruits • Citrus • Iris • Jasmine Sambac • Ylang-Ylang • Cedarwood • White Musk",
+                desc: "Mykonos Utopia menggabungkan nuansa floral, fruity, dan musk dalam komposisi yang harmonis. Hasilnya adalah aroma yang ringan, menenangkan, dan cocok digunakan untuk berbagai aktivitas sehari-hari."
+            },
+            silentWhisper: {
+                title: "Silent whisper",
+                image: "Picture/Mykonos silent whisper.jpg",
+                notes: "Apple • Honeydew • Melon • Lily of the Valley • Amber • Vanilla • Amber",
+                desc: "Silent Whisper menghadirkan aroma floral dan musk yang halus namun memikat. Karakternya tenang, elegan, dan cocok bagi Anda yang menyukai parfum dengan daya tarik yang tidak berlebihan tetapi tetap berkesan."
+            },
+            satinBlanc: {
+                title: "Satin Blanc",
+                image: "Picture/Mykonos satin blanc.jpg",
+                notes: "Bergamot • Black Pepper • Green Apple • Cedar Wood • Jasmine Tea • Floral Bouquet • Aquatic Notes • White Amber • Tonka Bean • Vanilla",
+                desc: "Satin Blanc menawarkan aroma yang lembut, bersih, dan elegan layaknya kain satin putih yang mewah. Cocok digunakan sehari-hari maupun pada acara formal karena memberikan kesan rapi dan berkelas."
+            },
+            aphrodite: {
+                title: "Aphrodite",
+                image: "Picture/Mykonos aprodite.jpg",
+                notes: "Jasmine • Burnt Cinnamon • Myrrh • Cedarwood • Tonka Bean • Sandalwood • White Musk • Tobacco • Vanilla • Mineral Amber",
+                desc: "Terinspirasi dari dewi kecantikan, Mykonos Aphrodite menghadirkan kombinasi floral, fruity, dan vanilla yang romantis. Aromanya memancarkan keanggunan dan pesona yang mampu meningkatkan rasa percaya diri dalam setiap kesempatan."
+            }
+        };
+
+        // Fungsi Membuka Modal Berdasarkan Key Produk
+        function bukaModal(key) {
+            const produk = dataProduk[key];
+            if (!produk) return;
+
+            const productModal = document.getElementById("productModal");
+            const modalImage = document.getElementById("modalImage");
+            const modalTitle = document.getElementById("modalTitle");
+            const modalNotes = document.getElementById("modalNotes");
+            const modalDescription = document.getElementById("modalDescription");
+
+            productModal.classList.remove("hidden");
+            productModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+
+            modalImage.src = produk.image;
+            modalTitle.innerText = produk.title;
+            modalNotes.innerText = produk.notes;
+            modalDescription.innerText = produk.desc;
+        }
+
+        // Efek Navbar saat Scroll
+        const navbar = document.getElementById("navbar");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add("nav-scrolled");
+            } else {
+                navbar.classList.remove("nav-scrolled");
+            }
+        });
+
+        // Efek Parallax Gambar Hero
+        const heroImage = document.getElementById("heroImage");
+        window.addEventListener("scroll", () => {
+            const scrolled = window.scrollY;
+            heroImage.style.transform = `translateY(${scrolled * 0.25}px) scale(1.1)`;
+        });
+
+        // Kontrol Slider Produk Favorit
+        const sliderTrack = document.getElementById("sliderTrack");
+        const nextBtn = document.getElementById("nextBtn");
+        const prevBtn = document.getElementById("prevBtn");
+        let currentSlide = 0;
+
+        function getSlideWidth() {
+            const firstSlide = document.querySelector(".slide-card");
+            return firstSlide.offsetWidth + 32;
+        }
+
+        function moveSlider() {
+            const slideWidth = getSlideWidth();
+            sliderTrack.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
+        }
+
+        nextBtn.addEventListener("click", () => {
+            const totalSlides = sliderTrack.children.length;
+            const maxSlides = window.innerWidth > 1024 ? totalSlides - 2 : totalSlides - 1;
+            
+            if (currentSlide < maxSlides) {
+                currentSlide++;
+            } else {
+                currentSlide = 0;
+            }
+            moveSlider();
+        });
+
+        prevBtn.addEventListener("click", () => {
+            const totalSlides = sliderTrack.children.length;
+            const maxSlides = window.innerWidth > 1024 ? totalSlides - 2 : totalSlides - 1;
+
+            if (currentSlide > 0) {
+                currentSlide--;
+            } else {
+                currentSlide = maxSlides;
+            }
+            moveSlider();
+        });
+
+        // Autoplay Slider
+        setInterval(() => {
+            nextBtn.click();
+        }, 5000);
+
+        window.addEventListener("resize", () => {
+            moveSlider();
+        });
+
+        // Animasi Scroll Fade Up
+        const fadeElements = document.querySelectorAll(".fade-up");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, { threshold: .1 });
+
+        fadeElements.forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Menutup Modal Detil Produk
+        const productModal = document.getElementById("productModal");
+        const closeModal = document.getElementById("closeModal");
+
+        closeModal.addEventListener("click", () => {
+            productModal.classList.add("hidden");
+            productModal.classList.remove("flex");
+            document.body.style.overflow = "auto";
+        });
+
+        productModal.addEventListener("click", (e) => {
+            if (e.target === productModal) {
+                productModal.classList.add("hidden");
+                productModal.classList.remove("flex");
+                document.body.style.overflow = "auto";
+            }
+        });
+    </script>
+</body>
+
+</html>
